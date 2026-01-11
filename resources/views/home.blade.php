@@ -8,6 +8,7 @@
 
                     @else
                         <li><a href="{{ route('only_admin') }}">So para admin</a></li>
+                        <li><a href="{{ route('only_user') }}">So para user</a></li>
                     @endguest
                 </ul>
 

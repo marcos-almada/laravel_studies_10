@@ -47,4 +47,29 @@ class AuthController extends Controller
 
 
     }
+
+    public function onlyUsers()
+    {
+        // if (Auth::user()->can('user_is_user')) {
+        //     echo 'Usuario normal logado';
+        // } else {
+        //     echo 'Usuario é um admninistrador';
+        // }
+
+        // outra forma
+        // if (Gate::denies('user_is_admin')) {
+        //     echo 'Usuario normal logado';
+        // } else {
+        //     echo 'Usuario Administrador logado';
+        // }
+
+        if (Auth::user()->can('user_is_user')) {
+            // ... Permitido para usuarios
+        }
+
+        if (Auth::user()->cannot('user_is_admin')) {
+            // ... Negado para administradores
+        }
+
+    }
 }
