@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class AuthController extends Controller
 {
@@ -21,5 +22,29 @@ class AuthController extends Controller
     {
         Auth::logout();
         return redirect()->route('home');
+    }
+
+    public function onlyAdmins()
+    {
+        // if(Auth::user()->role !== 'admin') {
+        //     echo 'user nao es admin';
+        // } else {
+        //     echo 'Bem vindo ';
+        // }
+
+        // if (Gate::allows('user_is_admin')) {
+        //     echo 'Bem vindo ';
+        // } else {
+        //     echo 'user nao es admin';
+        // }
+
+        if (Auth::user()->can('user_is_admin')) {
+            echo 'Bem vindo ';
+        } else {
+            echo 'Acesso nao autorizado';
+        }
+
+
+
     }
 }

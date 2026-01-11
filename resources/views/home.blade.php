@@ -2,12 +2,15 @@
     <div class="container">
         <div class="row">
             <div class="col">
-                @guest
                 <ul class="display-6">
-                    <li><a href="{{ route('login') }}">Login</a></li>
+                    @guest
+                        <li><a href="{{ route('login') }}">Login</a></li>
 
+                    @else
+                        <li><a href="{{ route('only_admin') }}">So para admin</a></li>
+                    @endguest
                 </ul>
-                @endguest
+
 
             </div>
 
