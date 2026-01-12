@@ -11,9 +11,10 @@ use Illuminate\Support\Facades\Gate;
 class AuthController extends Controller
 {
     //
-    public function login(): RedirectResponse
+    public function login(Request $request): RedirectResponse
     {
-        $user = User::find(1);
+        $perfil = $request->role;
+        $user = User::where('role', $perfil)->first();
         Auth::login($user);
         return redirect()->route('home');
     }
@@ -39,7 +40,7 @@ class AuthController extends Controller
         // }
 
         if (Auth::user()->can('user_is_admin')) {
-            echo 'Bem vindo ';
+            echo 'Bem vindo, Administrador';
         } else {
             echo 'Acesso nao autorizado';
         }
@@ -63,12 +64,18 @@ class AuthController extends Controller
         //     echo 'Usuario Administrador logado';
         // }
 
-        if (Auth::user()->can('user_is_user')) {
-            // ... Permitido para usuarios
-        }
+        // if (Auth::user()->can('user_is_user')) {
+        //     // ... Permitido para usuarios
+        // }
 
-        if (Auth::user()->cannot('user_is_admin')) {
-            // ... Negado para administradores
+        // if (Auth::user()->cannot('user_is_admin')) {
+        //     // ... Negado para administradores
+        // }
+
+        if (Gate::allows('user_is_user')) {
+            echo 'Usuario normal logado';
+        } else {
+            echo 'Acesso nao autorizado';
         }
 
     }

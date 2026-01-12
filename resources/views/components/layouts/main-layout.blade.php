@@ -11,7 +11,7 @@
 <body>
 
 
-    <div class="container mt-4">
+    <div class="container mt-4 text-center">
         <p class="display-6">Laravel Gates</p>
         <hr>
 
