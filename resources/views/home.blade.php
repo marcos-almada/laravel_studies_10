@@ -23,6 +23,9 @@
                         @can('user_is_user')
                             <li><a href="{{ route('only_user') }}">So para user</a></li>
                         @endcan
+                        @can('user_has_permissions', 'delete')
+                            <li><a href="{{ route('delete') }}">Eliminar</a></li>
+                        @endcan
                     @endguest
                 </ul>
 
@@ -48,6 +51,29 @@
                 @endcanany
             </div>
         </div>
+
+        <hr>
+
+        @can('user_can_insert')
+            <p> O usuario {{ auth()->user()->name }} pode inserir registros.</p>
+        @endcan
+
+        @can('user_can_delete')
+            <p> O usuario {{ auth()->user()->name }} pode deletar registros.</p>
+
+        @endcan
+
+        @can('user_can_update')
+            <p> O usuario {{ auth()->user()->name }} pode atualizar registros.</p>
+
+        @endcan
+
+        <hr>
+
+        @can('user_has_permissions', 'update')
+            <p> O usuario {{ auth()->user()->name }} pode atualizar registros.</p>
+
+        @endcan
 
     </div>
 

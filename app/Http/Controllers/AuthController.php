@@ -79,4 +79,15 @@ class AuthController extends Controller
         }
 
     }
+
+    public function delete()
+    {
+        // usando gate com parametro
+        // sempre tem que definir a GATE para garantir que nao pode ser acessado diretamente
+        if (Gate::allows('user_has_permissions', 'delete')) {
+            echo 'Voce tem permissao para deletar';
+        } else {
+            echo 'Voce nao tem permissao para deletar';
+        }
+    }
 }
